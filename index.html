@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات أحمد عزت المحاسبية | Accounting Tools & Game</title>
+<meta name="description" content="أدوات ويب محاسبية للمطاعم: Prime Cost، تكلفة الطبق، نقطة التعادل، مطابقة التحصيلات، ولعبة قيود ومصطلحات محاسبية.">
+<style>
+:root{--bg:#f7f1e5;--card:#fffaf0;--ink:#173f3a;--muted:#63736f;--teal:#0f766e;--clay:#c96f4a;--gold:#d9a441;--line:#e4d7bf;--bad:#b42318;--good:#067647}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at top right,#fff3d6,transparent 34rem),var(--bg);color:var(--ink)}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 56px}.hero{padding:34px 0 20px}.eyebrow{color:var(--clay);font-weight:800;letter-spacing:.02em}h1{font-size:clamp(2rem,6vw,4.4rem);line-height:1.05;margin:.2em 0}.hero p{font-size:1.12rem;color:var(--muted);max-width:760px;line-height:1.8}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 16px;border-radius:999px;cursor:pointer;font-weight:800}.tab.active{background:var(--teal);color:white;border-color:var(--teal)}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 18px 45px rgba(60,45,20,.08)}.panel.active{display:block}h2{margin-top:0}.sub{color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}label{font-weight:750;display:block}input,select{width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:13px;background:white;font:inherit;color:var(--ink)}
+.result{background:#ecfdf5;border:1px solid #a6f4c5;border-radius:18px;padding:18px;line-height:1.9}.result strong{font-size:1.35rem}.warn{background:#fff4e5;border-color:#fedf89}.bad{background:#fef3f2;border-color:#fecdca}
+button.action{background:var(--clay);color:white;border:0;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}button.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}.choice{padding:16px;border-radius:16px;border:1px solid var(--line);background:white;cursor:pointer;font-weight:800;text-align:right}.choice.correct{background:#dcfae6;border-color:#32d583}.choice.wrong{background:#fee4e2;border-color:#f97066}
+.score{display:flex;gap:12px;flex-wrap:wrap}.pill{background:white;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:800}
+footer{color:var(--muted);margin-top:28px;line-height:1.8}a{color:var(--teal);font-weight:800}
+@media(max-width:640px){.panel{padding:18px}.wrap{padding-inline:12px}}
+</style>
+</head>
+<body><main class="wrap">
+<section class="hero">
+<div class="eyebrow">AHMED EZZAT · ACCOUNTING TOOLS</div>
+<h1>أدوات محاسبية سريعة<br>ولعبة محاسب شاطر</h1>
+<p>أدوات ويب بسيطة للمطاعم والشركات الصغيرة: احسب التكلفة الأساسية وتكلفة الطبق ونقطة التعادل، وطابق مبيعات اليوم مع التحصيلات، وبعدها اختبر نفسك في القيود والمصطلحات.</p>
+</section>
+<nav class="tabs" aria-label="الأدوات">
+<button class="tab active" data-panel="prime">Prime Cost</button>
+<button class="tab" data-panel="dish">تكلفة الطبق</button>
+<button class="tab" data-panel="breakeven">نقطة التعادل</button>
+<button class="tab" data-panel="recon">مطابقة التحصيلات</button>
+<button class="tab" data-panel="game">لعبة المحاسبة</button>
+</nav>
+
+<section id="prime" class="panel active"><h2>حاسبة التكلفة الأساسية Prime Cost</h2><p class="sub">Prime Cost = تكلفة الطعام + الأجور. النسبة الصحية تختلف حسب نوع المطعم، والمستهدف هنا قابل للتعديل.</p>
+<div class="grid">
+<label>المبيعات (جنيه)<input id="pSales" type="number" value="700000"></label>
+<label>تكلفة الطعام (جنيه)<input id="pFood" type="number" value="270650"></label>
+<label>الأجور (جنيه)<input id="pLabor" type="number" value="190600"></label>
+<label>المستهدف %<input id="pTarget" type="number" value="62"></label>
+</div><div class="result" id="pResult"></div></section>
+
+<section id="dish" class="panel"><h2>حاسبة تكلفة الطبق Food Cost</h2><p class="sub">احسب تكلفة المكونات بعد الهدر، ونسبة تكلفة الطعام، وسعر البيع المقترح لتحقيق النسبة المستهدفة.</p>
+<div class="grid">
+<label>تكلفة المكونات قبل الهدر<input id="dCost" type="number" value="85"></label>
+<label>الهدر %<input id="dWaste" type="number" value="5"></label>
+<label>سعر البيع الحالي<input id="dPrice" type="number" value="260"></label>
+<label>Food Cost المستهدف %<input id="dTarget" type="number" value="32"></label>
+</div><div class="result" id="dResult"></div></section>
+
+<section id="breakeven" class="panel"><h2>حاسبة نقطة التعادل Break-even</h2><p class="sub">المبيعات المطلوبة لتغطية التكاليف الثابتة بناءً على هامش المساهمة.</p>
+<div class="grid">
+<label>التكاليف الثابتة الشهرية<input id="bFixed" type="number" value="180000"></label>
+<label>التكلفة المتغيرة % من المبيعات<input id="bVar" type="number" value="55"></label>
+<label>متوسط الفاتورة<input id="bTicket" type="number" value="350"></label>
+<label>أيام التشغيل في الشهر<input id="bDays" type="number" value="30"></label>
+</div><div class="result" id="bResult"></div></section>
+
+<section id="recon" class="panel"><h2>مطابقة مبيعات وتحصيلات اليوم</h2><p class="sub">قارن مبيعات اليوم بالكاش والبطاقات وبوابات الدفع ومنصات التوصيل. أي فرق يظهر فورًا بدل ما يستخبى في الإجمالي.</p>
+<div class="grid">
+<label>مبيعات اليوم<input id="rSales" type="number" value="23550"></label>
+<label>كاش محصل<input id="rCash" type="number" value="8200"></label>
+<label>بطاقات وبوابات دفع<input id="rCards" type="number" value="9100"></label>
+<label>منصات توصيل<input id="rDelivery" type="number" value="6250"></label>
+<label>فرق مسموح به<input id="rTol" type="number" value="0"></label>
+</div><div class="result" id="rResult"></div></section>
+
+<section id="game" class="panel"><h2>لعبة محاسب شاطر</h2><p class="sub">أسئلة سريعة في القيود والمصطلحات الإنجليزية ومعانيها بالعربي. اختر الإجابة الصحيحة واجمع النقاط.</p>
+<div class="score"><span class="pill">النقاط: <b id="score">0</b></span><span class="pill">السؤال: <b id="qnum">1</b> / <b id="qtotal"></b></span><span class="pill">أفضل سلسلة: <b id="streak">0</b></span></div>
+<h3 id="question"></h3><div class="choices" id="choices"></div><div class="result" id="feedback">اختر إجابة للبدء.</div>
+<p><button class="action" id="nextBtn">السؤال التالي</button> <button class="action secondary" id="resetBtn">ابدأ من جديد</button></p></section>
+
+<footer>مشروع بورتفوليو ببيانات وأمثلة افتراضية. إعداد أحمد عزت أحمد، محاسب تقارير مالية ومطابقة إيرادات وأنظمة Excel. <a href="https://ahmedezzat72.github.io/">الموقع الشخصي</a> · <a href="https://github.com/ahmedezzat72">GitHub</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value)||0;
+const money=n=>n.toLocaleString('en-US',{maximumFractionDigits:0})+' جنيه';
+const pct=n=>Number.isFinite(n)?n.toFixed(1)+'%':'—';
+document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');$(btn.dataset.panel).classList.add('active')});
+function prime(){const s=num('pSales'),f=num('pFood'),l=num('pLabor'),t=num('pTarget'),total=f+l,r=s?total/s*100:0;$('pResult').className='result '+(r<=t?'':'warn');$('pResult').innerHTML=`<strong>Prime Cost: ${money(total)} (${pct(r)})</strong><br>Food Cost: ${pct(s?f/s*100:0)} · Labor Cost: ${pct(s?l/s*100:0)}<br>${r<=t?'داخل المستهدف.':'أعلى من المستهدف بمقدار '+pct(r-t)+'؛ راجع الهدر والأسعار وجدولة العمالة.'}`}
+function dish(){const cost=num('dCost')*(1+num('dWaste')/100),price=num('dPrice'),target=num('dTarget'),fc=price?cost/price*100:0,suggested=target?cost/(target/100):0;$('dResult').className='result '+(fc<=target?'':'warn');$('dResult').innerHTML=`<strong>تكلفة الطبق بعد الهدر: ${money(cost)}</strong><br>Food Cost الحالي: ${pct(fc)} · الهامش قبل باقي المصروفات: ${money(price-cost)}<br>سعر البيع المقترح لتحقيق ${pct(target)}: <b>${money(suggested)}</b>`}
+function breakeven(){const fixed=num('bFixed'),margin=1-num('bVar')/100,ticket=num('bTicket'),days=num('bDays')||30,sales=margin>0?fixed/margin:0,orders=ticket?sales/ticket:0;$('bResult').innerHTML=`<strong>مبيعات التعادل الشهرية: ${money(sales)}</strong><br>هامش المساهمة: ${pct(margin*100)} · طلبات مطلوبة تقريبًا: ${Math.ceil(orders).toLocaleString('en-US')} طلب شهريًا<br>يعني حوالي <b>${Math.ceil(orders/days)}</b> طلب يوميًا بمتوسط فاتورة ${money(ticket)}.`}
+function recon(){const sales=num('rSales'),collected=num('rCash')+num('rCards')+num('rDelivery'),diff=collected-sales,tol=Math.abs(num('rTol'));$('rResult').className='result '+(Math.abs(diff)<=tol?'':'bad');$('rResult').innerHTML=`<strong>إجمالي التحصيل: ${money(collected)}</strong><br>الفرق مقابل المبيعات: <b>${money(diff)}</b> (${pct(sales?diff/sales*100:0)})<br>${Math.abs(diff)<=tol?'مطابق ضمن الحد المسموح.':'يحتاج مراجعة اليوم نفسه: كاشير، إلغاءات، عمولات، أو تحصيل لم يصل بعد.'}`}
+['pSales','pFood','pLabor','pTarget'].forEach(id=>$(id).oninput=prime);
+['dCost','dWaste','dPrice','dTarget'].forEach(id=>$(id).oninput=dish);
+['bFixed','bVar','bTicket','bDays'].forEach(id=>$(id).oninput=breakeven);
+['rSales','rCash','rCards','rDelivery','rTol'].forEach(id=>$(id).oninput=recon);
+prime();dish();breakeven();recon();
+
+const quiz=[
+{q:'اشترينا بضاعة بالأجل. ما القيد الصحيح؟',a:['مدين مخزون / دائن موردين','مدين موردين / دائن مخزون','مدين مصروف / دائن نقدية','مدين نقدية / دائن إيراد'],c:0,e:'المخزون أصل يزيد في المدين، والموردين التزام يزيد في الدائن.'},
+{q:'ما معنى Accounts Receivable؟',a:['حسابات الموردين','حسابات العملاء المدينة','المصروفات المستحقة','رأس المال'],c:1,e:'Accounts Receivable هي المبالغ المستحقة للشركة عند العملاء.'},
+{q:'باعنا خدمة واستلمنا نقدًا. ما القيد؟',a:['مدين إيراد / دائن نقدية','مدين نقدية / دائن إيراد','مدين عملاء / دائن نقدية','مدين مصروف / دائن إيراد'],c:1,e:'النقدية أصل يزيد مدينًا، والإيراد يزيد دائنًا.'},
+{q:'ما معنى Prime Cost في المطاعم؟',a:['الإيجار والمرافق','تكلفة الطعام + الأجور','الضرائب فقط','صافي الربح'],c:1,e:'Prime Cost يجمع تكلفة الطعام وتكلفة العمالة.'},
+{q:'دفعنا إيجار الشهر من البنك. ما القيد؟',a:['مدين بنك / دائن مصروف إيجار','مدين مصروف إيجار / دائن بنك','مدين موردين / دائن بنك','مدين إيراد / دائن بنك'],c:1,e:'المصروف يزيد مدينًا، والبنك أصل ينقص دائنًا.'},
+{q:'ما معنى Bank Reconciliation؟',a:['إقفال السنة','مطابقة البنك مع الدفاتر','جرد المخزون','حساب الرواتب'],c:1,e:'هي مقارنة رصيد البنك برصيد الدفاتر وتفسير البنود المعلقة.'},
+{q:'إذا زادت الأصول، فالطرف الطبيعي للزيادة هو؟',a:['الدائن','المدين','لا تسجل','حسب اسم الشركة'],c:1,e:'الأصول والمصروفات تزيد في المدين.'},
+{q:'ما معنى Gross Profit؟',a:['صافي الربح بعد كل المصروفات','المبيعات ناقص تكلفة المبيعات','إجمالي النقدية','الربح قبل المبيعات'],c:1,e:'Gross Profit = Sales − Cost of Sales.'},
+{q:'استلمنا مبلغًا من عميل كان عليه رصيد. ما القيد؟',a:['مدين عملاء / دائن نقدية','مدين نقدية / دائن عملاء','مدين إيراد / دائن عملاء','مدين مصروف / دائن نقدية'],c:1,e:'النقدية تزيد، ورصيد العميل المدين ينقص.'},
+{q:'ما معنى Accrual؟',a:['مصروف أو إيراد مستحق لم يُدفع أو يُقبض بعد','خصم نقدي','جرد فعلي','تحويل بنكي'],c:0,e:'Accrual يعترف بالبند في الفترة المستحقة حتى لو لم يتحرك النقد.'},
+{q:'تكلفة الطعام 30% والأجور 28%. كم Prime Cost؟',a:['2%','58%','30%','840%'],c:1,e:'30 + 28 = 58%.'},
+{q:'ما معنى Trial Balance؟',a:['ميزان المراجعة','قائمة الدخل','كشف البنك','دفتر اليومية'],c:0,e:'Trial Balance هو ميزان المراجعة.'}
+];
+let qi=0,score=0,streak=0,best=0,answered=false;
+$('qtotal').textContent=quiz.length;
+function showQ(){answered=false;$('qnum').textContent=qi+1;$('question').textContent=quiz[qi].q;$('feedback').textContent='اختر إجابة.';$('choices').innerHTML='';quiz[qi].a.forEach((text,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=text;b.onclick=()=>answer(i,b);$('choices').appendChild(b)})}
+function answer(i,btn){if(answered)return;answered=true;const item=quiz[qi];document.querySelectorAll('.choice').forEach((b,j)=>{if(j===item.c)b.classList.add('correct')});if(i===item.c){score+=10;streak++;best=Math.max(best,streak);$('feedback').innerHTML='<b>صح.</b> '+item.e}else{streak=0;btn.classList.add('wrong');$('feedback').innerHTML='<b>مش صح.</b> '+item.e}$('score').textContent=score;$('streak').textContent=best}
+$('nextBtn').onclick=()=>{qi=(qi+1)%quiz.length;if(qi===0)$('feedback').textContent='خلصت الجولة، وبدأنا من جديد.';showQ()};
+$('resetBtn').onclick=()=>{qi=0;score=0;streak=0;best=0;$('score').textContent=0;$('streak').textContent=0;showQ()};
+showQ();
+</script>
+</body></html>
