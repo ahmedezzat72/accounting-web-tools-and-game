@@ -3,112 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أدوات أحمد عزت المحاسبية | Accounting Tools & Game</title>
-<meta name="description" content="أدوات ويب محاسبية للمطاعم: Prime Cost، تكلفة الطبق، نقطة التعادل، مطابقة التحصيلات، ولعبة قيود ومصطلحات محاسبية.">
+<title>أدوات أحمد عزت المحاسبية | Accounting Tools & Games</title>
+<meta name="description" content="16 أداة محاسبية عربية للمطاعم والشركات الصغيرة و5 ألعاب محاسبة: تكاليف، ضرائب، رواتب، مخزون، نسب مالية، مطابقة تحصيلات وعمولات.">
 <style>
 :root{--bg:#f7f1e5;--card:#fffaf0;--ink:#173f3a;--muted:#63736f;--teal:#0f766e;--clay:#c96f4a;--gold:#d9a441;--line:#e4d7bf;--bad:#b42318;--good:#067647}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at top right,#fff3d6,transparent 34rem),var(--bg);color:var(--ink)}
-.wrap{max-width:1120px;margin:auto;padding:28px 18px 56px}.hero{padding:34px 0 20px}.eyebrow{color:var(--clay);font-weight:800;letter-spacing:.02em}h1{font-size:clamp(2rem,6vw,4.4rem);line-height:1.05;margin:.2em 0}.hero p{font-size:1.12rem;color:var(--muted);max-width:760px;line-height:1.8}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:11px 16px;border-radius:999px;cursor:pointer;font-weight:800}.tab.active{background:var(--teal);color:white;border-color:var(--teal)}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 56px}.hero{padding:30px 0 14px}.eyebrow{color:var(--clay);font-weight:800}h1{font-size:clamp(2rem,6vw,4.2rem);line-height:1.05;margin:.2em 0}.hero p{font-size:1.1rem;color:var(--muted);max-width:820px;line-height:1.8}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.pill{background:white;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:800}
+.toolbar{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:18px 0}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.cat{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:800}.cat.active{background:var(--clay);color:#fff;border-color:var(--clay)}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:800}.tab.active{background:var(--teal);color:white;border-color:var(--teal)}.tab.hide{display:none}
 .panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 18px 45px rgba(60,45,20,.08)}.panel.active{display:block}h2{margin-top:0}.sub{color:var(--muted);line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}label{font-weight:750;display:block}input,select{width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:13px;background:white;font:inherit;color:var(--ink)}
-.result{background:#ecfdf5;border:1px solid #a6f4c5;border-radius:18px;padding:18px;line-height:1.9}.result strong{font-size:1.35rem}.warn{background:#fff4e5;border-color:#fedf89}.bad{background:#fef3f2;border-color:#fecdca}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}label{font-weight:750;display:block}input,select{width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:13px;background:white;font:inherit;color:var(--ink)}
+.result{background:#ecfdf5;border:1px solid #a6f4c5;border-radius:18px;padding:18px;line-height:1.9;overflow-x:auto}.result strong{font-size:1.3rem}.warn{background:#fff4e5;border-color:#fedf89}.bad{background:#fef3f2;border-color:#fecdca}
 button.action{background:var(--clay);color:white;border:0;border-radius:999px;padding:12px 20px;font-weight:900;cursor:pointer}button.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}.choice{padding:16px;border-radius:16px;border:1px solid var(--line);background:white;cursor:pointer;font-weight:800;text-align:right}.choice.correct{background:#dcfae6;border-color:#32d583}.choice.wrong{background:#fee4e2;border-color:#f97066}
-.score{display:flex;gap:12px;flex-wrap:wrap}.pill{background:white;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:800}
-footer{color:var(--muted);margin-top:28px;line-height:1.8}a{color:var(--teal);font-weight:800}
-@media(max-width:640px){.panel{padding:18px}.wrap{padding-inline:12px}}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}.choice{padding:16px;border-radius:16px;border:1px solid var(--line);background:white;cursor:pointer;font-weight:800;text-align:right}.choice.correct{background:#dcfae6;border-color:#32d583}.choice.wrong{background:#fee4e2;border-color:#f97066}
+.score{display:flex;gap:12px;flex-wrap:wrap}table{border-collapse:collapse;width:100%;margin-top:10px}th,td{border:1px solid var(--line);padding:8px;text-align:center;background:#fff}
+footer{color:var(--muted);margin-top:28px;line-height:1.8}a{color:var(--teal);font-weight:800}.small{font-size:.92rem;color:var(--muted)}
+@media(max-width:640px){.panel{padding:18px}.wrap{padding-inline:12px}.tab{flex:1 1 42%}}
+@media print{.toolbar,.tabs,button{display:none}.panel{display:none}.panel.active{display:block;box-shadow:none}}
 </style>
 </head>
 <body><main class="wrap">
 <section class="hero">
-<div class="eyebrow">AHMED EZZAT · ACCOUNTING TOOLS</div>
-<h1>أدوات محاسبية سريعة<br>ولعبة محاسب شاطر</h1>
-<p>أدوات ويب بسيطة للمطاعم والشركات الصغيرة: احسب التكلفة الأساسية وتكلفة الطبق ونقطة التعادل، وطابق مبيعات اليوم مع التحصيلات، وبعدها اختبر نفسك في القيود والمصطلحات.</p>
+<div class="eyebrow">AHMED EZZAT · ACCOUNTING TOOLS & GAMES</div>
+<h1>أدوات محاسبية سريعة<br>وألعاب محاسب شاطر</h1>
+<p>مجموعة كبيرة للمطاعم والشركات الصغيرة: تكاليف وتسعير، ضرائب وخصم من المنبع، رواتب ومخزون وقروض وإهلاك، نسب مالية ومطابقات يومية، وبعدها ألعاب قيود ومصطلحات. كل الأمثلة افتراضية SAMPLE.</p>
+<div class="stats"><span class="pill">16 أداة عملية</span><span class="pill">5 ألعاب</span><span class="pill">حساب مباشر أثناء الكتابة</span><span class="pill">بدون حساب أو قاعدة بيانات</span></div>
 </section>
-<nav class="tabs" aria-label="الأدوات">
-<button class="tab active" data-panel="prime">Prime Cost</button>
-<button class="tab" data-panel="dish">تكلفة الطبق</button>
-<button class="tab" data-panel="breakeven">نقطة التعادل</button>
-<button class="tab" data-panel="recon">مطابقة التحصيلات</button>
-<button class="tab" data-panel="game">لعبة المحاسبة</button>
+
+<div class="toolbar">
+<label>ابحث عن أداة أو لعبة<input id="searchBox" type="search" placeholder="مثال: ضريبة، رواتب، مخزون، لعبة، VAT"></label>
+<div class="cats" id="cats">
+<button class="cat active" data-cat="all">الكل</button>
+<button class="cat" data-cat="restaurant">مطاعم وتكاليف</button>
+<button class="cat" data-cat="tax">ضرائب ورواتب</button>
+<button class="cat" data-cat="finance">تمويل ونسب</button>
+<button class="cat" data-cat="ops">تشغيل ومطابقة</button>
+<button class="cat" data-cat="games">ألعاب</button>
+</div>
+<p><button class="action secondary" id="copyBtn">نسخ نتيجة الأداة المفتوحة</button> <button class="action secondary" id="printBtn">طباعة / حفظ PDF</button> <span class="small" id="copyMsg"></span></p>
+</div>
+
+<nav class="tabs" aria-label="الأدوات والألعاب" id="tabs">
+<button class="tab active" data-panel="prime" data-cat="restaurant" data-keys="prime cost تكلفة اساسية طعام اجور">Prime Cost</button>
+<button class="tab" data-panel="dish" data-cat="restaurant" data-keys="dish food cost طبق هدر تسعير">تكلفة الطبق</button>
+<button class="tab" data-panel="breakeven" data-cat="restaurant finance" data-keys="break even تعادل ثابتة">نقطة التعادل</button>
+<button class="tab" data-panel="menu" data-cat="restaurant" data-keys="menu engineering منيو نجم">هندسة المنيو</button>
+<button class="tab" data-panel="dailypl" data-cat="restaurant finance" data-keys="daily pl ربح يومي قائمة دخل">ربح اليوم التقديري</button>
+<button class="tab" data-panel="margin" data-cat="restaurant finance" data-keys="margin markup هامش تسعير سعر بيع">الهامش والتسعير</button>
+<button class="tab" data-panel="vat" data-cat="tax" data-keys="vat ضريبة قيمة مضافة 14">ضريبة القيمة المضافة</button>
+<button class="tab" data-panel="wht" data-cat="tax" data-keys="withholding خصم منبع 1 5">الخصم من المنبع</button>
+<button class="tab" data-panel="payroll" data-cat="tax ops" data-keys="payroll salary رواتب صافي سلف">صافي الراتب</button>
+<button class="tab" data-panel="dep" data-cat="finance" data-keys="depreciation اهلاك اصول قسط ثابت متناقص">الإهلاك</button>
+<button class="tab" data-panel="loan" data-cat="finance" data-keys="loan installment قرض قسط فائدة">القرض والقسط</button>
+<button class="tab" data-panel="ratios" data-cat="finance" data-keys="ratios نسب مالية سيولة ربحية">النسب المالية</button>
+<button class="tab" data-panel="eoq" data-cat="ops" data-keys="inventory eoq reorder مخزون طلب امان">المخزون ونقطة الطلب</button>
+<button class="tab" data-panel="recon" data-cat="ops restaurant" data-keys="reconciliation تحصيلات مبيعات مطابقة">مطابقة التحصيلات</button>
+<button class="tab" data-panel="delivery" data-cat="ops restaurant" data-keys="delivery commission عمولة توصيل منصات">عمولات التوصيل</button>
+<button class="tab" data-panel="cash" data-cat="ops" data-keys="cash count عد نقدية خزينة فئات">عدّ النقدية</button>
+<button class="tab" data-panel="game" data-cat="games" data-keys="quiz لعبة اسئلة قيود مصطلحات">لعبة الأسئلة</button>
+<button class="tab" data-panel="dcgame" data-cat="games" data-keys="debit credit مدين دائن سرعة لعبة">مدين أم دائن؟</button>
+<button class="tab" data-panel="tfgame" data-cat="games" data-keys="true false صح خطأ لعبة">صح أم خطأ؟</button>
+<button class="tab" data-panel="matchgame" data-cat="games" data-keys="match term مصطلح انجليزي معنى لعبة">طابق المصطلح</button>
+<button class="tab" data-panel="journalgame" data-cat="games" data-keys="journal entry قيد مدين دائن لعبة">ابنِ القيد</button>
 </nav>
 
-<section id="prime" class="panel active"><h2>حاسبة التكلفة الأساسية Prime Cost</h2><p class="sub">Prime Cost = تكلفة الطعام + الأجور. النسبة الصحية تختلف حسب نوع المطعم، والمستهدف هنا قابل للتعديل.</p>
-<div class="grid">
-<label>المبيعات (جنيه)<input id="pSales" type="number" value="700000"></label>
-<label>تكلفة الطعام (جنيه)<input id="pFood" type="number" value="270650"></label>
-<label>الأجور (جنيه)<input id="pLabor" type="number" value="190600"></label>
-<label>المستهدف %<input id="pTarget" type="number" value="62"></label>
-</div><div class="result" id="pResult"></div></section>
+<section id="prime" class="panel active"><h2>حاسبة التكلفة الأساسية Prime Cost</h2><p class="sub">Prime Cost = تكلفة الطعام + الأجور. النسبة الصحية تختلف حسب نوع المطعم، والمستهدف قابل للتعديل.</p>
+<div class="grid"><label>المبيعات (جنيه)<input id="pSales" type="number" value="700000"></label><label>تكلفة الطعام<input id="pFood" type="number" value="270650"></label><label>الأجور<input id="pLabor" type="number" value="190600"></label><label>المستهدف %<input id="pTarget" type="number" value="62"></label></div><div class="result" id="pResult"></div></section>
 
-<section id="dish" class="panel"><h2>حاسبة تكلفة الطبق Food Cost</h2><p class="sub">احسب تكلفة المكونات بعد الهدر، ونسبة تكلفة الطعام، وسعر البيع المقترح لتحقيق النسبة المستهدفة.</p>
-<div class="grid">
-<label>تكلفة المكونات قبل الهدر<input id="dCost" type="number" value="85"></label>
-<label>الهدر %<input id="dWaste" type="number" value="5"></label>
-<label>سعر البيع الحالي<input id="dPrice" type="number" value="260"></label>
-<label>Food Cost المستهدف %<input id="dTarget" type="number" value="32"></label>
-</div><div class="result" id="dResult"></div></section>
+<section id="dish" class="panel"><h2>حاسبة تكلفة الطبق Food Cost</h2><p class="sub">تكلفة المكونات بعد الهدر، ونسبة تكلفة الطعام، وسعر البيع المقترح.</p>
+<div class="grid"><label>تكلفة المكونات قبل الهدر<input id="dCost" type="number" value="85"></label><label>الهدر %<input id="dWaste" type="number" value="5"></label><label>سعر البيع الحالي<input id="dPrice" type="number" value="260"></label><label>Food Cost المستهدف %<input id="dTarget" type="number" value="32"></label></div><div class="result" id="dResult"></div></section>
 
-<section id="breakeven" class="panel"><h2>حاسبة نقطة التعادل Break-even</h2><p class="sub">المبيعات المطلوبة لتغطية التكاليف الثابتة بناءً على هامش المساهمة.</p>
-<div class="grid">
-<label>التكاليف الثابتة الشهرية<input id="bFixed" type="number" value="180000"></label>
-<label>التكلفة المتغيرة % من المبيعات<input id="bVar" type="number" value="55"></label>
-<label>متوسط الفاتورة<input id="bTicket" type="number" value="350"></label>
-<label>أيام التشغيل في الشهر<input id="bDays" type="number" value="30"></label>
-</div><div class="result" id="bResult"></div></section>
+<section id="breakeven" class="panel"><h2>حاسبة نقطة التعادل Break-even</h2><p class="sub">المبيعات المطلوبة لتغطية التكاليف الثابتة بناءً على هامش المساهمة Contribution Margin.</p>
+<div class="grid"><label>التكاليف الثابتة الشهرية<input id="bFixed" type="number" value="180000"></label><label>التكلفة المتغيرة %<input id="bVar" type="number" value="55"></label><label>متوسط الفاتورة<input id="bTicket" type="number" value="350"></label><label>أيام التشغيل شهريًا<input id="bDays" type="number" value="30"></label></div><div class="result" id="bResult"></div></section>
 
-<section id="recon" class="panel"><h2>مطابقة مبيعات وتحصيلات اليوم</h2><p class="sub">قارن مبيعات اليوم بالكاش والبطاقات وبوابات الدفع ومنصات التوصيل. أي فرق يظهر فورًا بدل ما يستخبى في الإجمالي.</p>
-<div class="grid">
-<label>مبيعات اليوم<input id="rSales" type="number" value="23550"></label>
-<label>كاش محصل<input id="rCash" type="number" value="8200"></label>
-<label>بطاقات وبوابات دفع<input id="rCards" type="number" value="9100"></label>
-<label>منصات توصيل<input id="rDelivery" type="number" value="6250"></label>
-<label>فرق مسموح به<input id="rTol" type="number" value="0"></label>
-</div><div class="result" id="rResult"></div></section>
+<section id="menu" class="panel"><h2>هندسة المنيو Menu Engineering</h2><p class="sub">صنّف الطبق حسب الشعبية Popularity وربحية الوحدة Profitability مقارنة بالمتوسط.</p>
+<div class="grid"><label>كمية بيع الطبق<input id="menuQty" type="number" value="420"></label><label>متوسط كمية بيع الأطباق<input id="menuAvgQty" type="number" value="300"></label><label>ربح الوحدة (جنيه)<input id="menuProfit" type="number" value="95"></label><label>متوسط ربح الوحدة<input id="menuAvgProfit" type="number" value="80"></label></div><div class="result" id="menuResult"></div></section>
 
-<section id="game" class="panel"><h2>لعبة محاسب شاطر</h2><p class="sub">أسئلة سريعة في القيود والمصطلحات الإنجليزية ومعانيها بالعربي. اختر الإجابة الصحيحة واجمع النقاط.</p>
+<section id="dailypl" class="panel"><h2>ربح اليوم التقديري Daily P&L</h2><p class="sub">تقدير سريع قبل الإقفال: مبيعات اليوم ناقص تكلفة الطعام والأجور والمصروفات الأخرى وحصة الإيجار اليومية.</p>
+<div class="grid"><label>مبيعات اليوم<input id="plSales" type="number" value="23550"></label><label>تكلفة طعام %<input id="plFood" type="number" value="33"></label><label>أجور %<input id="plLabor" type="number" value="27"></label><label>مصروفات أخرى اليوم<input id="plOther" type="number" value="1800"></label><label>الإيجار الشهري<input id="plRent" type="number" value="45000"></label><label>أيام الشهر<input id="plDays" type="number" value="30"></label></div><div class="result" id="plResult"></div></section>
+
+<section id="margin" class="panel"><h2>الهامش مقابل الزيادة Margin vs Markup</h2><p class="sub">Margin نسبة الربح من سعر البيع، أما Markup فنسبة الزيادة فوق التكلفة. الخلط بينهما يغيّر السعر.</p>
+<div class="grid"><label>التكلفة<input id="marCost" type="number" value="100"></label><label>الهامش المستهدف Margin %<input id="marMargin" type="number" value="40"></label><label>أو Markup % للمقارنة<input id="marMarkup" type="number" value="40"></label></div><div class="result" id="marResult"></div></section>
+
+<section id="vat" class="panel"><h2>ضريبة القيمة المضافة VAT</h2><p class="sub">أضف الضريبة إلى مبلغ قبل الضريبة، أو استخرجها من مبلغ شامل. النسبة الافتراضية 14% وقابلة للتعديل.</p>
+<div class="grid"><label>المبلغ<input id="vAmount" type="number" value="10000"></label><label>النسبة %<input id="vRate" type="number" value="14"></label><label>العملية<select id="vMode"><option value="add">إضافة ضريبة</option><option value="remove">استخراج من شامل</option></select></label></div><div class="result" id="vResult"></div></section>
+
+<section id="wht" class="panel"><h2>الخصم من المنبع Withholding Tax</h2><p class="sub">احسب مبلغ الخصم والصافي المستحق. اختر 1% أو 5% أو عدّل النسبة حسب الحالة؛ الأداة حسابية فقط وليست استشارة ضريبية.</p>
+<div class="grid"><label>إجمالي المستحق قبل الخصم<input id="wAmount" type="number" value="50000"></label><label>نسبة الخصم %<input id="wRate" type="number" value="1"></label></div>
+<p><button class="action secondary" data-wht="1">1%</button> <button class="action secondary" data-wht="5">5%</button></p><div class="result" id="wResult"></div></section>
+
+<section id="payroll" class="panel"><h2>صافي الراتب Payroll Net</h2><p class="sub">أساسي + بدلات + إضافي − سلف وخصومات وتأمينات وضريبة مدخلة يدويًا. لا توجد قاعدة قانونية ثابتة داخل الأداة.</p>
+<div class="grid"><label>الراتب الأساسي<input id="payBasic" type="number" value="12000"></label><label>بدلات<input id="payAllow" type="number" value="2000"></label><label>عمل إضافي<input id="payOver" type="number" value="1200"></label><label>سلفة<input id="payAdv" type="number" value="1500"></label><label>خصومات أخرى<input id="payDed" type="number" value="300"></label><label>تأمينات % من الأساسي<input id="payIns" type="number" value="11"></label><label>ضريبة / مبلغ ثابت<input id="payTax" type="number" value="450"></label></div><div class="result" id="payResult"></div></section>
+
+<section id="dep" class="panel"><h2>الإهلاك Depreciation</h2><p class="sub">قارن القسط الثابت Straight-line مع الرصيد المتناقص Reducing Balance، مع جدول ملخص لأول 5 سنوات.</p>
+<div class="grid"><label>تكلفة الأصل<input id="depCost" type="number" value="120000"></label><label>القيمة التخريدية<input id="depSalvage" type="number" value="12000"></label><label>العمر الإنتاجي (سنوات)<input id="depYears" type="number" value="6"></label><label>نسبة المتناقص %<input id="depRate" type="number" value="30"></label></div><div class="result" id="depResult"></div></section>
+
+<section id="loan" class="panel"><h2>القرض والقسط Loan / Installment</h2><p class="sub">قسط شهري ثابت بفائدة سنوية على الرصيد المتناقص.</p>
+<div class="grid"><label>مبلغ القرض<input id="loanAmt" type="number" value="300000"></label><label>الفائدة السنوية %<input id="loanRate" type="number" value="18"></label><label>عدد الشهور<input id="loanMonths" type="number" value="36"></label></div><div class="result" id="loanResult"></div></section>
+
+<section id="ratios" class="panel"><h2>النسب المالية Financial Ratios</h2><p class="sub">سيولة وربحية ومديونية بصورة مبسطة من أرقام تدخلها بنفسك.</p>
+<div class="grid"><label>أصول متداولة<input id="ratCA" type="number" value="450000"></label><label>مخزون<input id="ratInv" type="number" value="140000"></label><label>التزامات متداولة<input id="ratCL" type="number" value="260000"></label><label>مبيعات<input id="ratSales" type="number" value="1800000"></label><label>تكلفة مبيعات<input id="ratCOGS" type="number" value="1150000"></label><label>صافي ربح<input id="ratNet" type="number" value="165000"></label><label>إجمالي أصول<input id="ratAssets" type="number" value="1200000"></label><label>حقوق ملكية<input id="ratEquity" type="number" value="650000"></label><label>إجمالي التزامات<input id="ratLiab" type="number" value="550000"></label></div><div class="result" id="ratResult"></div></section>
+
+<section id="eoq" class="panel"><h2>المخزون: EOQ ونقطة إعادة الطلب</h2><p class="sub">كمية الطلب الاقتصادية Economic Order Quantity، ومخزون الأمان Safety Stock، ونقطة إعادة الطلب Reorder Point.</p>
+<div class="grid"><label>الطلب السنوي (وحدة)<input id="eDemand" type="number" value="12000"></label><label>تكلفة الطلب الواحد<input id="eOrderCost" type="number" value="450"></label><label>تكلفة تخزين الوحدة سنويًا<input id="eHold" type="number" value="18"></label><label>الاستهلاك اليومي<input id="eDaily" type="number" value="34"></label><label>مدة التوريد (أيام)<input id="eLead" type="number" value="5"></label><label>أيام أمان إضافية<input id="eSafetyDays" type="number" value="3"></label></div><div class="result" id="eResult"></div></section>
+
+<section id="recon" class="panel"><h2>مطابقة مبيعات وتحصيلات اليوم</h2><p class="sub">قارن مبيعات اليوم بالكاش والبطاقات وبوابات الدفع ومنصات التوصيل. أي فرق يظهر فورًا.</p>
+<div class="grid"><label>مبيعات اليوم<input id="rSales" type="number" value="23550"></label><label>كاش محصل<input id="rCash" type="number" value="8200"></label><label>بطاقات وبوابات دفع<input id="rCards" type="number" value="9100"></label><label>منصات توصيل<input id="rDelivery" type="number" value="6250"></label><label>فرق مسموح به<input id="rTol" type="number" value="0"></label></div><div class="result" id="rResult"></div></section>
+
+<section id="delivery" class="panel"><h2>مطابقة عمولات منصات التوصيل</h2><p class="sub">إجمالي مبيعات المنصة ناقص العمولة وضريبة القيمة المضافة على العمولة، مقارنة بالمبلغ المستلم فعليًا.</p>
+<div class="grid"><label>إجمالي مبيعات المنصة<input id="delGross" type="number" value="62500"></label><label>نسبة العمولة %<input id="delComm" type="number" value="22"></label><label>ضريبة على العمولة %<input id="delVat" type="number" value="14"></label><label>المستلم فعليًا<input id="delReceived" type="number" value="46825"></label></div><div class="result" id="delResult"></div></section>
+
+<section id="cash" class="panel"><h2>عدّ النقدية Cash Count</h2><p class="sub">ادخل عدد كل فئة، وقارن الإجمالي بالرصيد المتوقع في الخزينة أو درج الكاشير.</p>
+<div class="grid">
+<label>200 جنيه ×<input id="c200" type="number" value="18"></label><label>100 ×<input id="c100" type="number" value="28"></label><label>50 ×<input id="c50" type="number" value="24"></label><label>20 ×<input id="c20" type="number" value="15"></label><label>10 ×<input id="c10" type="number" value="20"></label><label>5 ×<input id="c5" type="number" value="12"></label><label>1 ×<input id="c1" type="number" value="30"></label><label>عملات معدنية (قيمة إجمالية)<input id="cCoins" type="number" value="10"></label><label>المتوقع<input id="cashExp" type="number" value="8200"></label>
+</div><div class="result" id="cashResult"></div></section>
+
+<section id="game" class="panel"><h2>لعبة محاسب شاطر: الأسئلة</h2><p class="sub">24 سؤالًا في القيود والمصطلحات الإنجليزية ومعانيها بالعربي.</p>
 <div class="score"><span class="pill">النقاط: <b id="score">0</b></span><span class="pill">السؤال: <b id="qnum">1</b> / <b id="qtotal"></b></span><span class="pill">أفضل سلسلة: <b id="streak">0</b></span></div>
 <h3 id="question"></h3><div class="choices" id="choices"></div><div class="result" id="feedback">اختر إجابة للبدء.</div>
 <p><button class="action" id="nextBtn">السؤال التالي</button> <button class="action secondary" id="resetBtn">ابدأ من جديد</button></p></section>
 
-<footer>مشروع بورتفوليو ببيانات وأمثلة افتراضية. إعداد أحمد عزت أحمد، محاسب تقارير مالية ومطابقة إيرادات وأنظمة Excel. <a href="https://ahmedezzat72.github.io/">الموقع الشخصي</a> · <a href="https://github.com/ahmedezzat72">GitHub</a></footer>
+<section id="dcgame" class="panel"><h2>لعبة مدين أم دائن؟ Debit or Credit</h2><p class="sub">سيظهر حساب وحركة. اختر الطرف الصحيح بسرعة قبل انتهاء 60 ثانية.</p>
+<div class="score"><span class="pill">النقاط: <b id="dcScore">0</b></span><span class="pill">الوقت: <b id="dcTime">60</b> ثانية</span><span class="pill">صح: <b id="dcRight">0</b></span></div>
+<h3 id="dcQuestion">اضغط ابدأ.</h3><div class="choices"><button class="choice" id="dcDebit">مدين Debit</button><button class="choice" id="dcCredit">دائن Credit</button></div>
+<div class="result" id="dcFeedback">الأصول والمصروفات تزيد مدينًا؛ الالتزامات وحقوق الملكية والإيرادات تزيد دائنًا.</div>
+<p><button class="action" id="dcStart">ابدأ 60 ثانية</button></p></section>
+
+<section id="tfgame" class="panel"><h2>لعبة صح أم خطأ؟ True or False</h2><p class="sub">احكم على العبارة المحاسبية واجمع النقاط.</p>
+<div class="score"><span class="pill">النقاط: <b id="tfScore">0</b></span><span class="pill">السؤال: <b id="tfNum">1</b> / <b id="tfTotal"></b></span></div>
+<h3 id="tfQuestion"></h3><div class="choices"><button class="choice" id="tfTrue">صح</button><button class="choice" id="tfFalse">خطأ</button></div>
+<div class="result" id="tfFeedback">اختر إجابة.</div><p><button class="action" id="tfNext">التالي</button> <button class="action secondary" id="tfReset">من جديد</button></p></section>
+
+<section id="matchgame" class="panel"><h2>لعبة طابق المصطلح Match the Term</h2><p class="sub">اختر المعنى العربي الصحيح للمصطلح الإنجليزي.</p>
+<div class="score"><span class="pill">النقاط: <b id="mScore">0</b></span><span class="pill">المصطلح: <b id="mNum">1</b> / <b id="mTotal"></b></span></div>
+<h3 id="mQuestion" dir="ltr" style="text-align:right"></h3><div class="choices" id="mChoices"></div>
+<div class="result" id="mFeedback">اختر المعنى.</div><p><button class="action" id="mNext">التالي</button> <button class="action secondary" id="mReset">من جديد</button></p></section>
+
+<section id="journalgame" class="panel"><h2>لعبة ابنِ القيد Journal Entry Builder</h2><p class="sub">اختر الحساب المدين والحساب الدائن للعملية.</p>
+<div class="score"><span class="pill">النقاط: <b id="jScore">0</b></span><span class="pill">العملية: <b id="jNum">1</b> / <b id="jTotal"></b></span></div>
+<h3 id="jQuestion"></h3>
+<div class="grid"><label>المدين Debit<select id="jDebit"></select></label><label>الدائن Credit<select id="jCredit"></select></label></div>
+<div class="result" id="jFeedback">اختر الطرفين ثم تحقق.</div>
+<p><button class="action" id="jCheck">تحقق</button> <button class="action secondary" id="jNext">عملية تالية</button> <button class="action secondary" id="jReset">من جديد</button></p></section>
+
+<footer>مشروع بورتفوليو ببيانات وأمثلة افتراضية SAMPLE، وليس بديلًا عن نظام محاسبي كامل أو استشارة ضريبية. إعداد أحمد عزت أحمد، محاسب تقارير مالية ومطابقة إيرادات وأنظمة Excel. <a href="https://ahmedezzat72.github.io/">الموقع الشخصي</a> · <a href="https://github.com/ahmedezzat72">GitHub</a></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id), num=id=>parseFloat($(id).value)||0;
-const money=n=>n.toLocaleString('en-US',{maximumFractionDigits:0})+' جنيه';
+const money=n=>(Number.isFinite(n)?n:0).toLocaleString('en-US',{maximumFractionDigits:2})+' جنيه';
 const pct=n=>Number.isFinite(n)?n.toFixed(1)+'%':'—';
+const ratio=n=>Number.isFinite(n)?n.toFixed(2):'—';
+let activeCat='all';
+function filterTabs(){const q=$('searchBox').value.trim().toLowerCase();document.querySelectorAll('.tab').forEach(t=>{const catOk=activeCat==='all'||t.dataset.cat.split(' ').includes(activeCat);const qOk=!q||(t.textContent+' '+t.dataset.keys).toLowerCase().includes(q);t.classList.toggle('hide',!(catOk&&qOk))})}
+$('searchBox').oninput=filterTabs;
+document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeCat=b.dataset.cat;filterTabs()});
 document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));btn.classList.add('active');$(btn.dataset.panel).classList.add('active')});
+$('printBtn').onclick=()=>window.print();
+$('copyBtn').onclick=async()=>{const r=document.querySelector('.panel.active .result');try{await navigator.clipboard.writeText(r?r.innerText:'');$('copyMsg').textContent='اتنسخت النتيجة.'}catch(e){$('copyMsg').textContent='المتصفح منع النسخ؛ حدد النص يدويًا.'}};
+
 function prime(){const s=num('pSales'),f=num('pFood'),l=num('pLabor'),t=num('pTarget'),total=f+l,r=s?total/s*100:0;$('pResult').className='result '+(r<=t?'':'warn');$('pResult').innerHTML=`<strong>Prime Cost: ${money(total)} (${pct(r)})</strong><br>Food Cost: ${pct(s?f/s*100:0)} · Labor Cost: ${pct(s?l/s*100:0)}<br>${r<=t?'داخل المستهدف.':'أعلى من المستهدف بمقدار '+pct(r-t)+'؛ راجع الهدر والأسعار وجدولة العمالة.'}`}
 function dish(){const cost=num('dCost')*(1+num('dWaste')/100),price=num('dPrice'),target=num('dTarget'),fc=price?cost/price*100:0,suggested=target?cost/(target/100):0;$('dResult').className='result '+(fc<=target?'':'warn');$('dResult').innerHTML=`<strong>تكلفة الطبق بعد الهدر: ${money(cost)}</strong><br>Food Cost الحالي: ${pct(fc)} · الهامش قبل باقي المصروفات: ${money(price-cost)}<br>سعر البيع المقترح لتحقيق ${pct(target)}: <b>${money(suggested)}</b>`}
-function breakeven(){const fixed=num('bFixed'),margin=1-num('bVar')/100,ticket=num('bTicket'),days=num('bDays')||30,sales=margin>0?fixed/margin:0,orders=ticket?sales/ticket:0;$('bResult').innerHTML=`<strong>مبيعات التعادل الشهرية: ${money(sales)}</strong><br>هامش المساهمة: ${pct(margin*100)} · طلبات مطلوبة تقريبًا: ${Math.ceil(orders).toLocaleString('en-US')} طلب شهريًا<br>يعني حوالي <b>${Math.ceil(orders/days)}</b> طلب يوميًا بمتوسط فاتورة ${money(ticket)}.`}
-function recon(){const sales=num('rSales'),collected=num('rCash')+num('rCards')+num('rDelivery'),diff=collected-sales,tol=Math.abs(num('rTol'));$('rResult').className='result '+(Math.abs(diff)<=tol?'':'bad');$('rResult').innerHTML=`<strong>إجمالي التحصيل: ${money(collected)}</strong><br>الفرق مقابل المبيعات: <b>${money(diff)}</b> (${pct(sales?diff/sales*100:0)})<br>${Math.abs(diff)<=tol?'مطابق ضمن الحد المسموح.':'يحتاج مراجعة اليوم نفسه: كاشير، إلغاءات، عمولات، أو تحصيل لم يصل بعد.'}`}
-['pSales','pFood','pLabor','pTarget'].forEach(id=>$(id).oninput=prime);
-['dCost','dWaste','dPrice','dTarget'].forEach(id=>$(id).oninput=dish);
-['bFixed','bVar','bTicket','bDays'].forEach(id=>$(id).oninput=breakeven);
-['rSales','rCash','rCards','rDelivery','rTol'].forEach(id=>$(id).oninput=recon);
-prime();dish();breakeven();recon();
-
+function breakeven(){const fixed=num('bFixed'),margin=1-num('bVar')/100,ticket=num('bTicket'),days=num('bDays')||30,sales=margin>0?fixed/margin:0,orders=ticket?sales/ticket:0;$('bResult').innerHTML=`<strong>مبيعات التعادل الشهرية: ${money(sales)}</strong><br>هامش المساهمة: ${pct(margin*100)} · طلبات مطلوبة: ${Math.ceil(orders).toLocaleString('en-US')} شهريًا<br>حوالي <b>${Math.ceil(orders/days)}</b> طلب يوميًا بمتوسط فاتورة ${money(ticket)}.`}
+function menu(){const pop=num('menuQty')>=num('menuAvgQty'),prof=num('menuProfit')>=num('menuAvgProfit');let name,advice;if(pop&&prof){name='Star نجمة ⭐';advice='حافظ على الجودة وابرزه في المنيو.'}else if(pop&&!prof){name='Plowhorse حصان شغل';advice='شعبي لكن ربحه ضعيف: راجع التكلفة أو السعر بحذر.'}else if(!pop&&prof){name='Puzzle لغز';advice='مربح لكن مبيعاته قليلة: سوّقه أو غيّر مكانه ووصفه.'}else{name='Dog ضعيف';advice='قليل الشعبية والربح: أعد تطويره أو احذفه.'}$('menuResult').className='result '+(pop&&prof?'':'warn');$('menuResult').innerHTML=`<strong>${name}</strong><br>الشعبية: ${pop?'عالية':'منخفضة'} · ربحية الوحدة: ${prof?'عالية':'منخفضة'}<br>${advice}`}
+function dailypl(){const s=num('plSales'),food=s*num('plFood')/100,labor=s*num('plLabor')/100,rent=num('plRent')/(num('plDays')||30),profit=s-food-labor-num('plOther')-rent;$('plResult').className='result '+(profit>=0?'':'bad');$('plResult').innerHTML=`<strong>ربح اليوم التقديري: ${money(profit)} (${pct(s?profit/s*100:0)})</strong><br>طعام ${money(food)} · أجور ${money(labor)} · أخرى ${money(num('plOther'))} · إيجار يومي ${money(rent)}`}
+function marginCalc(){const cost=num('marCost'),m=num('marMargin'),mk=num('marMarkup'),priceM=m<100?cost/(1-m/100):0,priceK=cost*(1+mk/100);$('marResult').innerHTML=`<strong>سعر البيع بهامش ${pct(m)}: ${money(priceM)}</strong><br>الربح ${money(priceM-cost)}، ويعادل Markup ${pct(cost?(priceM-cost)/cost*100:0)} فوق التكلفة.<br>أما Markup ${pct(mk)} فيعطي سعر ${money(priceK)} وهامشًا فعليًا ${pct(priceK?(priceK-cost)/priceK*100:0)} فقط.`}
+function vat(){const a=num('vAmount'),r=num('vRate')/100;let base,tax,total;if($('vMode').value==='add'){base=a;tax=a*r;total=a+tax}else{total=a;base=r>-1?a/(1+r):0;tax=total-base}$('vResult').innerHTML=`<strong>الإجمالي شامل الضريبة: ${money(total)}</strong><br>قبل الضريبة: ${money(base)} · الضريبة: ${money(tax)}`}
+function wht(){const a=num('wAmount'),tax=a*num('wRate')/100;$('wResult').innerHTML=`<strong>الصافي بعد الخصم: ${money(a-tax)}</strong><br>إجمالي ${money(a)} · خصم من المنبع ${money(tax)} (${pct(num('wRate'))})`}
+document.querySelectorAll('[data-wht]').forEach(b=>b.onclick=()=>{$('wRate').value=b.dataset.wht;wht()});
+function payroll(){const gross=num('payBasic')+num('payAllow')+num('payOver'),ins=num('payBasic')*num('payIns')/100,ded=num('payAdv')+num('payDed')+ins+num('payTax'),net=gross-ded;$('payResult').className='result '+(net>=0?'':'bad');$('payResult').innerHTML=`<strong>صافي الراتب: ${money(net)}</strong><br>إجمالي مستحق ${money(gross)} · إجمالي استقطاعات ${money(ded)}<br>منها تأمينات محسوبة ${money(ins)} وسلفة ${money(num('payAdv'))}.`}
+function dep(){const cost=num('depCost'),sal=num('depSalvage'),years=Math.max(1,num('depYears')),rate=num('depRate')/100,straight=(cost-sal)/years;let book=cost,rows='';for(let y=1;y<=Math.min(5,years);y++){const d=Math.max(0,Math.min(book-sal,book*rate));book-=d;rows+=`<tr><td>${y}</td><td>${money(straight)}</td><td>${money(d)}</td><td>${money(book)}</td></tr>`}$('depResult').innerHTML=`<strong>القسط الثابت السنوي: ${money(straight)}</strong><br>المتناقص يبدأ أعلى ثم ينخفض مع القيمة الدفترية.<table><tr><th>السنة</th><th>ثابت</th><th>متناقص</th><th>دفترية بعد المتناقص</th></tr>${rows}</table>`}
+function loan(){const p=num('loanAmt'),r=num('loanRate')/100/12,n=Math.max(1,num('loanMonths')),pay=r?p*r/(1-Math.pow(1+r,-n)):p/n,total=pay*n;$('loanResult').innerHTML=`<strong>القسط الشهري: ${money(pay)}</strong><br>إجمالي المدفوع ${money(total)} · إجمالي الفائدة ${money(total-p)}`}
+function ratios(){const ca=num('ratCA'),inv=num('ratInv'),cl=num('ratCL'),sales=num('ratSales'),gross=sales-num('ratCOGS'),net=num('ratNet');$('ratResult').innerHTML=`<strong>نسبة التداول Current: ${ratio(cl?ca/cl:0)} · السريعة Quick: ${ratio(cl?(ca-inv)/cl:0)}</strong><br>هامش إجمالي ${pct(sales?gross/sales*100:0)} · هامش صافي ${pct(sales?net/sales*100:0)}<br>ROA ${pct(num('ratAssets')?net/num('ratAssets')*100:0)} · ROE ${pct(num('ratEquity')?net/num('ratEquity')*100:0)} · الدين/الأصول ${pct(num('ratAssets')?num('ratLiab')/num('ratAssets')*100:0)}`}
+function eoq(){const d=num('eDemand'),s=num('eOrderCost'),h=num('eHold'),q=h?Math.sqrt(2*d*s/h):0,safety=num('eDaily')*num('eSafetyDays'),reorder=num('eDaily')*num('eLead')+safety,orders=q?d/q:0;$('eResult').innerHTML=`<strong>كمية الطلب الاقتصادية EOQ: ${Math.ceil(q).toLocaleString('en-US')} وحدة</strong><br>طلبات سنويًا تقريبًا ${orders.toFixed(1)} · مخزون أمان ${Math.ceil(safety)} وحدة<br>نقطة إعادة الطلب: <b>${Math.ceil(reorder)} وحدة</b>`}
+function recon(){const sales=num('rSales'),collected=num('rCash')+num('rCards')+num('rDelivery'),diff=collected-sales,tol=Math.abs(num('rTol'));$('rResult').className='result '+(Math.abs(diff)<=tol?'':'bad');$('rResult').innerHTML=`<strong>إجمالي التحصيل: ${money(collected)}</strong><br>الفرق مقابل المبيعات: <b>${money(diff)}</b> (${pct(sales?diff/sales*100:0)})<br>${Math.abs(diff)<=tol?'مطابق ضمن الحد المسموح.':'يحتاج مراجعة اليوم نفسه: إلغاءات، عمولات، أو تحصيل لم يصل بعد.'}`}
+function delivery(){const gross=num('delGross'),comm=gross*num('delComm')/100,vatOn=comm*num('delVat')/100,expected=gross-comm-vatOn,diff=num('delReceived')-expected;$('delResult').className='result '+(Math.abs(diff)<1?'':'warn');$('delResult').innerHTML=`<strong>الصافي المتوقع: ${money(expected)}</strong><br>عمولة ${money(comm)} · ضريبة على العمولة ${money(vatOn)}<br>المستلم ${money(num('delReceived'))} · الفرق <b>${money(diff)}</b>`}
+function cash(){const total=num('c200')*200+num('c100')*100+num('c50')*50+num('c20')*20+num('c10')*10+num('c5')*5+num('c1')+num('cCoins'),diff=total-num('cashExp');$('cashResult').className='result '+(Math.abs(diff)<0.01?'':'bad');$('cashResult').innerHTML=`<strong>إجمالي العدّ: ${money(total)}</strong><br>المتوقع ${money(num('cashExp'))} · الفرق <b>${money(diff)}</b> ${diff===0?'(مطابق)':diff>0?'(زيادة)':'(عجز)'}`}
+const binds={prime:['pSales','pFood','pLabor','pTarget'],dish:['dCost','dWaste','dPrice','dTarget'],breakeven:['bFixed','bVar','bTicket','bDays'],menu:['menuQty','menuAvgQty','menuProfit','menuAvgProfit'],dailypl:['plSales','plFood','plLabor','plOther','plRent','plDays'],marginCalc:['marCost','marMargin','marMarkup'],vat:['vAmount','vRate','vMode'],wht:['wAmount','wRate'],payroll:['payBasic','payAllow','payOver','payAdv','payDed','payIns','payTax'],dep:['depCost','depSalvage','depYears','depRate'],loan:['loanAmt','loanRate','loanMonths'],ratios:['ratCA','ratInv','ratCL','ratSales','ratCOGS','ratNet','ratAssets','ratEquity','ratLiab'],eoq:['eDemand','eOrderCost','eHold','eDaily','eLead','eSafetyDays'],recon:['rSales','rCash','rCards','rDelivery','rTol'],delivery:['delGross','delComm','delVat','delReceived'],cash:['c200','c100','c50','c20','c10','c5','c1','cCoins','cashExp']};
+const fns={prime,dish,breakeven,menu,dailypl,marginCalc,vat,wht,payroll,dep,loan,ratios,eoq,recon,delivery,cash};
+Object.entries(binds).forEach(([fn,ids])=>ids.forEach(id=>{$(id).addEventListener('input',fns[fn]);$(id).addEventListener('change',fns[fn])}));
+Object.values(fns).forEach(fn=>fn());
+</script>
+<script>
 const quiz=[
-{q:'اشترينا بضاعة بالأجل. ما القيد الصحيح؟',a:['مدين مخزون / دائن موردين','مدين موردين / دائن مخزون','مدين مصروف / دائن نقدية','مدين نقدية / دائن إيراد'],c:0,e:'المخزون أصل يزيد في المدين، والموردين التزام يزيد في الدائن.'},
-{q:'ما معنى Accounts Receivable؟',a:['حسابات الموردين','حسابات العملاء المدينة','المصروفات المستحقة','رأس المال'],c:1,e:'Accounts Receivable هي المبالغ المستحقة للشركة عند العملاء.'},
-{q:'باعنا خدمة واستلمنا نقدًا. ما القيد؟',a:['مدين إيراد / دائن نقدية','مدين نقدية / دائن إيراد','مدين عملاء / دائن نقدية','مدين مصروف / دائن إيراد'],c:1,e:'النقدية أصل يزيد مدينًا، والإيراد يزيد دائنًا.'},
-{q:'ما معنى Prime Cost في المطاعم؟',a:['الإيجار والمرافق','تكلفة الطعام + الأجور','الضرائب فقط','صافي الربح'],c:1,e:'Prime Cost يجمع تكلفة الطعام وتكلفة العمالة.'},
-{q:'دفعنا إيجار الشهر من البنك. ما القيد؟',a:['مدين بنك / دائن مصروف إيجار','مدين مصروف إيجار / دائن بنك','مدين موردين / دائن بنك','مدين إيراد / دائن بنك'],c:1,e:'المصروف يزيد مدينًا، والبنك أصل ينقص دائنًا.'},
-{q:'ما معنى Bank Reconciliation؟',a:['إقفال السنة','مطابقة البنك مع الدفاتر','جرد المخزون','حساب الرواتب'],c:1,e:'هي مقارنة رصيد البنك برصيد الدفاتر وتفسير البنود المعلقة.'},
-{q:'إذا زادت الأصول، فالطرف الطبيعي للزيادة هو؟',a:['الدائن','المدين','لا تسجل','حسب اسم الشركة'],c:1,e:'الأصول والمصروفات تزيد في المدين.'},
-{q:'ما معنى Gross Profit؟',a:['صافي الربح بعد كل المصروفات','المبيعات ناقص تكلفة المبيعات','إجمالي النقدية','الربح قبل المبيعات'],c:1,e:'Gross Profit = Sales − Cost of Sales.'},
-{q:'استلمنا مبلغًا من عميل كان عليه رصيد. ما القيد؟',a:['مدين عملاء / دائن نقدية','مدين نقدية / دائن عملاء','مدين إيراد / دائن عملاء','مدين مصروف / دائن نقدية'],c:1,e:'النقدية تزيد، ورصيد العميل المدين ينقص.'},
-{q:'ما معنى Accrual؟',a:['مصروف أو إيراد مستحق لم يُدفع أو يُقبض بعد','خصم نقدي','جرد فعلي','تحويل بنكي'],c:0,e:'Accrual يعترف بالبند في الفترة المستحقة حتى لو لم يتحرك النقد.'},
+{q:'اشترينا بضاعة بالأجل. ما القيد الصحيح؟',a:['مدين مخزون / دائن موردين','مدين موردين / دائن مخزون','مدين مصروف / دائن نقدية','مدين نقدية / دائن إيراد'],c:0,e:'المخزون أصل يزيد مدينًا، والموردين التزام يزيد دائنًا.'},
+{q:'ما معنى Accounts Receivable؟',a:['حسابات الموردين','حسابات العملاء المدينة','المصروفات المستحقة','رأس المال'],c:1,e:'هي المبالغ المستحقة للشركة عند العملاء.'},
+{q:'باعنا خدمة واستلمنا نقدًا. ما القيد؟',a:['مدين إيراد / دائن نقدية','مدين نقدية / دائن إيراد','مدين عملاء / دائن نقدية','مدين مصروف / دائن إيراد'],c:1,e:'النقدية تزيد مدينًا والإيراد يزيد دائنًا.'},
+{q:'ما معنى Prime Cost في المطاعم؟',a:['الإيجار والمرافق','تكلفة الطعام + الأجور','الضرائب فقط','صافي الربح'],c:1,e:'يجمع تكلفة الطعام والعمالة.'},
+{q:'دفعنا إيجار الشهر من البنك. ما القيد؟',a:['مدين بنك / دائن مصروف إيجار','مدين مصروف إيجار / دائن بنك','مدين موردين / دائن بنك','مدين إيراد / دائن بنك'],c:1,e:'المصروف مدين والبنك ينقص دائنًا.'},
+{q:'ما معنى Bank Reconciliation؟',a:['إقفال السنة','مطابقة البنك مع الدفاتر','جرد المخزون','حساب الرواتب'],c:1,e:'مقارنة رصيد البنك بالدفاتر وتفسير المعلقات.'},
+{q:'إذا زادت الأصول، فطرف الزيادة هو؟',a:['الدائن','المدين','لا تسجل','حسب الشركة'],c:1,e:'الأصول والمصروفات تزيد مدينًا.'},
+{q:'ما معنى Gross Profit؟',a:['صافي الربح','المبيعات ناقص تكلفة المبيعات','النقدية','الربح قبل المبيعات'],c:1,e:'Gross Profit = Sales − Cost of Sales.'},
+{q:'استلمنا مبلغًا من عميل مدين. ما القيد؟',a:['مدين عملاء / دائن نقدية','مدين نقدية / دائن عملاء','مدين إيراد / دائن عملاء','مدين مصروف / دائن نقدية'],c:1,e:'النقدية تزيد ورصيد العميل ينقص.'},
+{q:'ما معنى Accrual؟',a:['مستحق لم يُدفع أو يُقبض بعد','خصم نقدي','جرد فعلي','تحويل بنكي'],c:0,e:'اعتراف بالبند في فترته حتى لو لم يتحرك النقد.'},
 {q:'تكلفة الطعام 30% والأجور 28%. كم Prime Cost؟',a:['2%','58%','30%','840%'],c:1,e:'30 + 28 = 58%.'},
-{q:'ما معنى Trial Balance؟',a:['ميزان المراجعة','قائمة الدخل','كشف البنك','دفتر اليومية'],c:0,e:'Trial Balance هو ميزان المراجعة.'}
+{q:'ما معنى Trial Balance؟',a:['ميزان المراجعة','قائمة الدخل','كشف البنك','دفتر اليومية'],c:0,e:'Trial Balance هو ميزان المراجعة.'},
+{q:'ما معنى Accounts Payable؟',a:['عملاء','موردون مستحق لهم','أصول ثابتة','إيرادات مقدمة'],c:1,e:'Accounts Payable هي حسابات الموردين الدائنة.'},
+{q:'اشترينا معدات نقدًا. ما القيد؟',a:['مدين معدات / دائن نقدية','مدين مصروف / دائن معدات','مدين نقدية / دائن معدات','مدين موردين / دائن نقدية'],c:0,e:'المعدات أصل يزيد والنقدية تنقص.'},
+{q:'ما معنى Depreciation؟',a:['إهلاك','خصم مسموح','جرد','مخصص ديون'],c:0,e:'Depreciation هو توزيع تكلفة الأصل على عمره.'},
+{q:'فاتورة 10,000 قبل ضريبة 14%. الإجمالي؟',a:['10,140','11,400','8,600','14,000'],c:1,e:'الضريبة 1,400 والإجمالي 11,400.'},
+{q:'ما معنى Inventory؟',a:['مخزون','استثمار','التزام','رأس مال'],c:0,e:'Inventory يعني المخزون.'},
+{q:'سددنا جزءًا لمورد من البنك. ما القيد؟',a:['مدين بنك / دائن موردين','مدين موردين / دائن بنك','مدين مصروف / دائن موردين','مدين موردين / دائن إيراد'],c:1,e:'التزام المورد ينقص مدينًا والبنك ينقص دائنًا.'},
+{q:'ما معنى Break-even Point؟',a:['نقطة التعادل','أعلى ربح','بداية السنة','نقطة الجرد'],c:0,e:'عندها الإيرادات تساوي إجمالي التكاليف.'},
+{q:'هامش 40% على تكلفة 100. سعر البيع؟',a:['140','166.67','60','250'],c:1,e:'السعر = 100 ÷ 0.60 = 166.67، وليس 140.'},
+{q:'ما معنى Prepaid Expense؟',a:['مصروف مقدم','مصروف مستحق','إيراد مستحق','دين معدوم'],c:0,e:'مبلغ مدفوع مقدمًا عن فترة لاحقة ويظهر أصلًا.'},
+{q:'إيراد مستحق لم يُقبض بعد يظهر غالبًا؟',a:['التزامًا','أصلًا','مصروفًا','رأس مال'],c:1,e:'حق للشركة عند الغير، فيظهر أصلًا.'},
+{q:'ما معنى Cash Flow؟',a:['التدفق النقدي','الربح المحاسبي فقط','رأس المال العامل','الإهلاك'],c:0,e:'حركة النقد الداخل والخارج.'},
+{q:'نسبة التداول 2 تعني غالبًا؟',a:['الأصول المتداولة ضعف الالتزامات المتداولة','الربح ضعف المبيعات','الدين صفر','المخزون ضعف النقدية'],c:0,e:'Current Ratio = Current Assets ÷ Current Liabilities.'}
 ];
 let qi=0,score=0,streak=0,best=0,answered=false;
 $('qtotal').textContent=quiz.length;
 function showQ(){answered=false;$('qnum').textContent=qi+1;$('question').textContent=quiz[qi].q;$('feedback').textContent='اختر إجابة.';$('choices').innerHTML='';quiz[qi].a.forEach((text,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=text;b.onclick=()=>answer(i,b);$('choices').appendChild(b)})}
-function answer(i,btn){if(answered)return;answered=true;const item=quiz[qi];document.querySelectorAll('.choice').forEach((b,j)=>{if(j===item.c)b.classList.add('correct')});if(i===item.c){score+=10;streak++;best=Math.max(best,streak);$('feedback').innerHTML='<b>صح.</b> '+item.e}else{streak=0;btn.classList.add('wrong');$('feedback').innerHTML='<b>مش صح.</b> '+item.e}$('score').textContent=score;$('streak').textContent=best}
-$('nextBtn').onclick=()=>{qi=(qi+1)%quiz.length;if(qi===0)$('feedback').textContent='خلصت الجولة، وبدأنا من جديد.';showQ()};
+function answer(i,btn){if(answered)return;answered=true;const item=quiz[qi];document.querySelectorAll('#choices .choice').forEach((b,j)=>{if(j===item.c)b.classList.add('correct')});if(i===item.c){score+=10;streak++;best=Math.max(best,streak);$('feedback').innerHTML='<b>صح.</b> '+item.e}else{streak=0;btn.classList.add('wrong');$('feedback').innerHTML='<b>مش صح.</b> '+item.e}$('score').textContent=score;$('streak').textContent=best}
+$('nextBtn').onclick=()=>{qi=(qi+1)%quiz.length;showQ()};
 $('resetBtn').onclick=()=>{qi=0;score=0;streak=0;best=0;$('score').textContent=0;$('streak').textContent=0;showQ()};
 showQ();
+
+const dcItems=[['زيادة النقدية','debit','أصل يزيد مدينًا'],['زيادة إيراد المبيعات','credit','إيراد يزيد دائنًا'],['زيادة مصروف الإيجار','debit','مصروف يزيد مدينًا'],['زيادة الموردين','credit','التزام يزيد دائنًا'],['زيادة المخزون','debit','أصل يزيد مدينًا'],['زيادة رأس المال','credit','حقوق ملكية تزيد دائنًا'],['نقص البنك عند السداد','credit','أصل ينقص دائنًا'],['نقص العملاء عند التحصيل','credit','أصل ينقص دائنًا'],['زيادة مصروف الأجور','debit','مصروف يزيد مدينًا'],['زيادة قرض بنكي','credit','التزام يزيد دائنًا'],['زيادة معدات','debit','أصل يزيد مدينًا'],['زيادة إيراد مقدم','credit','التزام يزيد دائنًا']];
+let dcIdx=0,dcScore=0,dcRight=0,dcTime=60,dcTimer=null,dcLive=false;
+function dcShow(){$('dcQuestion').textContent=dcItems[dcIdx][0]+' — مدين أم دائن؟'}
+function dcAnswer(side){if(!dcLive)return;const ok=side===dcItems[dcIdx][1];if(ok){dcScore+=10;dcRight++}$('dcFeedback').innerHTML=(ok?'<b>صح.</b> ':'<b>مش صح.</b> ')+dcItems[dcIdx][2];$('dcScore').textContent=dcScore;$('dcRight').textContent=dcRight;dcIdx=(dcIdx+1)%dcItems.length;dcShow()}
+$('dcDebit').onclick=()=>dcAnswer('debit');$('dcCredit').onclick=()=>dcAnswer('credit');
+$('dcStart').onclick=()=>{clearInterval(dcTimer);dcScore=0;dcRight=0;dcTime=60;dcIdx=Math.floor(Math.random()*dcItems.length);dcLive=true;$('dcScore').textContent=0;$('dcRight').textContent=0;$('dcTime').textContent=60;dcShow();dcTimer=setInterval(()=>{dcTime--;$('dcTime').textContent=Math.max(0,dcTime);if(dcTime<=0){clearInterval(dcTimer);dcLive=false;$('dcFeedback').innerHTML=`<b>انتهى الوقت.</b> نقاطك ${dcScore} وإجاباتك الصحيحة ${dcRight}.`}},1000)};
+
+const tfItems=[['الأصول تزيد في الطرف المدين.',true,'الأصول والمصروفات طبيعتها مدينة.'],['الإيرادات تزيد في الطرف المدين.',false,'الإيرادات تزيد دائنًا.'],['Prime Cost يشمل تكلفة الطعام والأجور.',true,'هذا تعريفه في المطاعم.'],['هامش 40% هو نفسه Markup 40%.',false,'الهامش من سعر البيع، والزيادة فوق التكلفة.'],['المصروف المقدم يظهر أصلًا حتى يستحق.',true,'لأنه منفعة مستقبلية مدفوعة.'],['نقطة التعادل تعني ربحًا كبيرًا.',false,'تعني الربح صفرًا تقريبًا.'],['الموردون حساب التزام.',true,'مبالغ مستحقة على الشركة.'],['الإهلاك مصروف نقدي يدفع كل شهر.',false,'هو توزيع محاسبي لتكلفة الأصل، لا دفع نقدي دوري بذاته.'],['مطابقة البنك تفسر فروق الدفاتر وكشف البنك.',true,'هذا هدف Bank Reconciliation.'],['زيادة المخزون تسجل دائنًا دائمًا.',false,'زيادة أصل المخزون تسجل مدينًا.']];
+let tfIdx=0,tfScore=0,tfAnswered=false;$('tfTotal').textContent=tfItems.length;
+function tfShow(){tfAnswered=false;$('tfNum').textContent=tfIdx+1;$('tfQuestion').textContent=tfItems[tfIdx][0];$('tfFeedback').textContent='اختر صح أو خطأ.'}
+function tfAnswer(v){if(tfAnswered)return;tfAnswered=true;const ok=v===tfItems[tfIdx][1];if(ok)tfScore+=10;$('tfScore').textContent=tfScore;$('tfFeedback').innerHTML=(ok?'<b>صح.</b> ':'<b>مش صح.</b> ')+tfItems[tfIdx][2]}
+$('tfTrue').onclick=()=>tfAnswer(true);$('tfFalse').onclick=()=>tfAnswer(false);
+$('tfNext').onclick=()=>{tfIdx=(tfIdx+1)%tfItems.length;tfShow()};
+$('tfReset').onclick=()=>{tfIdx=0;tfScore=0;$('tfScore').textContent=0;tfShow()};tfShow();
+
+const matchItems=[['Accounts Receivable','حسابات العملاء',['حسابات العملاء','الموردون','الإهلاك','رأس المال']],['Depreciation','الإهلاك',['المخزون','الإهلاك','التحصيل','الخصم']],['Gross Profit','مجمل الربح',['صافي النقدية','مجمل الربح','رأس المال','الالتزام']],['Inventory','المخزون',['المخزون','القرض','الإيراد','المصروف']],['Trial Balance','ميزان المراجعة',['كشف البنك','ميزان المراجعة','الفاتورة','الجرد']],['Accrued Expense','مصروف مستحق',['مصروف مقدم','مصروف مستحق','إيراد مقدم','أصل ثابت']],['Cash Flow','التدفق النقدي',['التدفق النقدي','مجمل الربح','الإهلاك','المديونية']],['Break-even','نقطة التعادل',['نقطة التعادل','أعلى مبيعات','بداية الفترة','سعر الشراء']]];
+let mIdx=0,mScore=0,mAnswered=false;$('mTotal').textContent=matchItems.length;
+function mShow(){mAnswered=false;$('mNum').textContent=mIdx+1;$('mQuestion').textContent=matchItems[mIdx][0];$('mFeedback').textContent='اختر المعنى العربي.';$('mChoices').innerHTML='';matchItems[mIdx][2].forEach(text=>{const b=document.createElement('button');b.className='choice';b.textContent=text;b.onclick=()=>{if(mAnswered)return;mAnswered=true;const ok=text===matchItems[mIdx][1];if(ok){mScore+=10;b.classList.add('correct')}else b.classList.add('wrong');$('mScore').textContent=mScore;$('mFeedback').innerHTML=ok?'<b>صح.</b>':'<b>مش صح.</b> المعنى: '+matchItems[mIdx][1]};$('mChoices').appendChild(b)})}
+$('mNext').onclick=()=>{mIdx=(mIdx+1)%matchItems.length;mShow()};
+$('mReset').onclick=()=>{mIdx=0;mScore=0;$('mScore').textContent=0;mShow()};mShow();
+
+const accounts=['النقدية','البنك','العملاء','المخزون','المعدات','الموردون','القرض','رأس المال','إيراد المبيعات','مصروف الإيجار','مصروف الأجور','إيراد مقدم'];
+const journalItems=[['اشترينا مخزونًا بالأجل','المخزون','الموردون'],['بعنا واستلمنا نقدًا','النقدية','إيراد المبيعات'],['دفعنا الإيجار من البنك','مصروف الإيجار','البنك'],['حصلنا من عميل في البنك','البنك','العملاء'],['اشترينا معدات نقدًا','المعدات','النقدية'],['استلمنا قرضًا في البنك','البنك','القرض'],['دفعنا أجورًا نقدًا','مصروف الأجور','النقدية'],['استلمنا إيرادًا مقدمًا نقدًا','النقدية','إيراد مقدم']];
+let jIdx=0,jScore=0,jAnswered=false;$('jTotal').textContent=journalItems.length;
+accounts.forEach(a=>{$('jDebit').add(new Option(a,a));$('jCredit').add(new Option(a,a))});
+function jShow(){jAnswered=false;$('jNum').textContent=jIdx+1;$('jQuestion').textContent=journalItems[jIdx][0];$('jFeedback').textContent='اختر المدين والدائن ثم تحقق.'}
+$('jCheck').onclick=()=>{if(jAnswered)return;jAnswered=true;const ok=$('jDebit').value===journalItems[jIdx][1]&&$('jCredit').value===journalItems[jIdx][2];if(ok)jScore+=15;$('jScore').textContent=jScore;$('jFeedback').innerHTML=ok?'<b>قيد صحيح.</b>':`<b>مش صح.</b> الصح: مدين ${journalItems[jIdx][1]} / دائن ${journalItems[jIdx][2]}.`};
+$('jNext').onclick=()=>{jIdx=(jIdx+1)%journalItems.length;jShow()};
+$('jReset').onclick=()=>{jIdx=0;jScore=0;$('jScore').textContent=0;jShow()};jShow();
 </script>
 </body></html>
