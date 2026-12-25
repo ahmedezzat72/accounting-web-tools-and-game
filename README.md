@@ -2,6 +2,8 @@
 
 Arabic RTL web suite by **Ahmed Ezzat Ahmed** for restaurant and small-business accounting: **16 practical tools and 5 accounting games** in one static HTML file.
 
+**▶ Try it live:** https://ahmedezzat72.github.io/accounting-web-tools-and-game/
+
 ## Tools (16)
 
 ### Restaurant & costing
@@ -31,10 +33,10 @@ Arabic RTL web suite by **Ahmed Ezzat Ahmed** for restaurant and small-business 
 ## Games (5)
 
 1. **Accounting Quiz** — 24 journal-entry and English-term questions.
-2. **Debit or Credit** — 60-second speed game.
-3. **True or False** — accounting statements with explanations.
-4. **Match the Term** — English term to Arabic meaning.
-5. **Journal Entry Builder** — choose the debit and credit accounts.
+2. **Debit or Credit** — 60-second speed game (12 account movements).
+3. **True or False** — 10 accounting statements with explanations.
+4. **Match the Term** — 8 English terms matched to their Arabic meanings.
+5. **Journal Entry Builder** — 8 transactions; choose the debit and credit accounts.
 
 The page includes tool search, category filters, copy-result, and print/PDF support. Scores stay in memory for the current visit only.
 
@@ -46,6 +48,7 @@ Open `index.html` in any modern browser. No build step, account, database, or ex
 
 All examples are fictional SAMPLE data. The tools are portfolio and learning aids, not a substitute for a full accounting system or professional tax advice. Payroll and tax inputs are editable calculation aids and do not claim a fixed legal treatment.
 
+- Live demo: https://ahmedezzat72.github.io/accounting-web-tools-and-game/
 - Portfolio: https://ahmedezzat72.github.io/
 - GitHub: https://github.com/ahmedezzat72
 - LinkedIn: https://www.linkedin.com/in/ahmedezzat72/
