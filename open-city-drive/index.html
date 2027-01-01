@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>جولة المدينة المفتوحة — Open City Drive</title>
+  <meta name="description" content="لعبة قيادة واستكشاف مدينة مفتوحة نظيفة وأصلية: سلّم الطرود، زر المعالم، واجمع النجوم قبل غروب الشمس." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%97%3C/text%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-CUPyo-Ki.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D-2z3A36.css">
+</head>
+<body>
+  <div id="app">
+    <div id="game-holder"></div>
+
+    <!-- شريط المعلومات العلوي -->
+    <header id="hud" hidden>
+      <div class="hud-chip" title="النقاط">⭐ <span id="hud-score">0</span></div>
+      <div class="hud-chip" title="الوقت المتبقي حتى الغروب">🌇 <span id="hud-time">3:00</span></div>
+      <div class="hud-chip fuel-chip" title="طاقة السيارة">
+        🔋
+        <span class="fuel-track"><span id="hud-fuel"></span></span>
+      </div>
+      <div class="hud-chip mission-chip" id="hud-mission">المهمة</div>
+      <div class="hud-actions">
+        <button id="btn-sound" type="button" aria-label="الصوت">🔊</button>
+        <button id="btn-pause" type="button" aria-label="إيقاف مؤقت">⏸️</button>
+        <button id="btn-restart" type="button" aria-label="إعادة البدء">↻</button>
+      </div>
+    </header>
+
+    <canvas id="minimap" width="176" height="132" hidden aria-label="خريطة مصغرة"></canvas>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- تحكم اللمس -->
+    <div id="touch-controls" hidden>
+      <div id="joystick" aria-label="عصا تحكم القيادة"><div id="joystick-knob"></div></div>
+      <button id="btn-brake" type="button">فرامل</button>
+    </div>
+
+    <!-- شاشة البداية -->
+    <section id="overlay-start" class="overlay">
+      <div class="card">
+        <div class="card-emoji">🚗🌆</div>
+        <h1>جولة المدينة المفتوحة</h1>
+        <p class="tagline">قد سيارتك بحرية في مدينة هادئة قبل الغروب: سلّم الطرود 📦، زر المعالم 🏛️، اجمع النجوم ⭐، وحافظ على طاقة السيارة 🔋.</p>
+        <ul class="how">
+          <li>⌨️ الأسهم أو <b>W A S D</b> للقيادة، <b>مسافة</b> للفرامل</li>
+          <li>📱 على اللمس: عصا التحكم للتوجيه والسرعة، وزر الفرامل للإيقاف</li>
+          <li>🧭 اتبع السهم والخريطة المصغرة للهدف، وكل مهمة تنجزها تمنحك وقتا إضافيا</li>
+          <li>⏸️ حرف <b>P</b> للإيقاف المؤقت، وحرف <b>R</b> لإعادة البدء</li>
+        </ul>
+        <button id="btn-start" type="button" class="big-btn">ابدأ الجولة ▶</button>
+        <p class="fineprint">لعبة أصلية نظيفة بالكامل — استكشاف وتوصيل فقط، بدون أي عنف. كل الرسومات مرسومة برمجيا.</p>
+      </div>
+    </section>
+
+    <!-- شاشة الإيقاف المؤقت -->
+    <section id="overlay-pause" class="overlay" hidden>
+      <div class="card">
+        <div class="card-emoji">⏸️</div>
+        <h2>استراحة قصيرة</h2>
+        <p>الجولة متوقفة مؤقتا. خذ نفسا ثم أكمل القيادة.</p>
+        <button id="btn-resume" type="button" class="big-btn">أكمل القيادة ▶</button>
+        <button id="btn-restart-2" type="button" class="ghost-btn">ابدأ من جديد ↻</button>
+      </div>
+    </section>
+
+    <!-- شاشة نهاية اليوم -->
+    <section id="overlay-end" class="overlay" hidden>
+      <div class="card">
+        <div class="card-emoji">🌇🏁</div>
+        <h2>انتهى اليوم في المدينة</h2>
+        <p class="final-score">نتيجتك: <b id="final-score">0</b> نقطة</p>
+        <ul class="stats">
+          <li>📦 طرود سلّمتها: <b id="stat-parcels">0</b></li>
+          <li>🏛️ معالم زرتها: <b id="stat-landmarks">0</b></li>
+          <li>⭐ نجوم جمعتها: <b id="stat-stars">0</b></li>
+          <li>🚧 أقماع لمستها: <b id="stat-cones">0</b></li>
+        </ul>
+        <p id="final-message" class="tagline"></p>
+        <button id="btn-again" type="button" class="big-btn">جولة جديدة ▶</button>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

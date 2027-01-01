@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>عدّاء المترو — لعبة جري في النفق</title>
+    <meta name="description" content="لعبة جري أصلية نظيفة في نفق مترو بثلاثة مسارات: بدّل المسار، اقفز، انزلق، واجمع التذاكر والعملات." />
+    <script type="module" crossorigin src="./assets/index-CPHS_wnE.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/Geometry-RZ53tgpG.js">
+    <link rel="modulepreload" crossorigin href="./assets/ImageSource-CCGyDVoX.js">
+    <link rel="modulepreload" crossorigin href="./assets/init-B2Wvn7wR.js">
+    <link rel="modulepreload" crossorigin href="./assets/colorToUniform-CUrfXVxC.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-D773ZUEM.js">
+    <link rel="modulepreload" crossorigin href="./assets/Graphics-ByOKZYPJ.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BNfBi7iJ.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <div>
+            <h1>عدّاء المترو</h1>
+            <p>اجري في النفق، بدّل المسار، واجمع التذاكر</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="pauseBtn" type="button" aria-label="إيقاف مؤقت أو استئناف">إيقاف مؤقت</button>
+          <button id="restartBtn" type="button">إعادة البدء</button>
+        </div>
+      </header>
+
+      <section class="hud" aria-label="لوحة النتائج">
+        <div class="stat"><span>النقاط</span><strong id="score">0</strong></div>
+        <div class="stat"><span>المسافة</span><strong><bdi id="distance">0</bdi> م</strong></div>
+        <div class="stat"><span>التذاكر</span><strong id="tickets">0</strong></div>
+        <div class="stat"><span>العملات</span><strong id="coins">0</strong></div>
+        <div class="stat"><span>السرعة</span><strong><bdi id="speed">0</bdi> كم/س</strong></div>
+        <div class="stat best"><span>الأفضل</span><strong id="best">0</strong></div>
+      </section>
+
+      <section id="stageWrap" class="stage-wrap" aria-label="ساحة اللعب">
+        <div id="stage"></div>
+        <div id="overlay" class="overlay">
+          <div class="card">
+            <h2 id="overlayTitle">جاهز للانطلاق؟</h2>
+            <p id="overlayText">حاجز منخفض؟ اقفز فوقه. لافتة علوية؟ انزلق تحتها. قطار واقف؟ غيّر المسار بسرعة.</p>
+            <p id="overlayResult" class="result" hidden></p>
+            <button id="startBtn" type="button" class="primary">ابدأ الجري</button>
+            <p class="hint">الأسهم أو WASD للحركة · مسافة للقفز · P للإيقاف المؤقت · أو اسحب بإصبعك</p>
+          </div>
+        </div>
+      </section>
+
+      <nav class="touch-controls" aria-label="أزرار التحكم باللمس">
+        <!-- Visual left/right stay physical even in RTL: left button moves left. -->
+        <button type="button" data-act="left" aria-label="تحرك لليسار">◀<span>يسار</span></button>
+        <button type="button" data-act="jump" aria-label="اقفز">▲<span>قفز</span></button>
+        <button type="button" data-act="slide" aria-label="انزلق">▼<span>انزلاق</span></button>
+        <button type="button" data-act="right" aria-label="تحرك لليمين">▶<span>يمين</span></button>
+      </nav>
+
+      <footer class="legend">
+        <span><i class="dot barrier"></i> حاجز: اقفز</span>
+        <span><i class="dot overhead"></i> لافتة: انزلق</span>
+        <span><i class="dot train"></i> قطار واقف: غيّر المسار</span>
+        <span><i class="dot ticket"></i> تذكرة: 25 نقطة</span>
+        <span><i class="dot coin"></i> عملة: 10 نقاط</span>
+      </footer>
+    </main>
+  </body>
+</html>
