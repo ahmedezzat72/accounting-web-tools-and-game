@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدينة نظيفة — لعبة قيادة</title>
+<meta name="description" content="لعبة قيادة خفيفة داخل مدينة نظيفة: تفادى الحواجز، اجمع العملات، وزود سرعتك.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>🏙️ مدينة نظيفة</h1>
+    <p>سوق في شوارع مدينة هادية، اجمع العملات الذهبية وتفادى الأقماع والحواجز. كل ما تمشي أكتر، سرعتك بتزيد!</p>
+  </header>
+
+  <section class="hud" aria-label="لوحة النتائج">
+    <div class="stat"><span>النقاط</span><strong id="score">0</strong></div>
+    <div class="stat"><span>🪙 العملات</span><strong id="coins">0</strong></div>
+    <div class="stat"><span>السرعة</span><strong id="speed">0</strong></div>
+    <div class="stat"><span>المسافة</span><strong id="distance">0 م</strong></div>
+    <div class="stat"><span>الأفضل</span><strong id="best">0</strong></div>
+  </section>
+
+  <div class="stage">
+    <canvas id="game" width="480" height="640" aria-label="ساحة اللعب"></canvas>
+    <div id="overlay" class="overlay">
+      <h2 id="overlayTitle">جاهز تسوق؟</h2>
+      <p id="overlayText">استخدم الأسهم أو A و D، أو اسحب يمين وشمال على الموبايل.</p>
+      <button id="startBtn" type="button">ابدأ اللعب ▶</button>
+    </div>
+  </div>
+
+  <nav class="controls" aria-label="أزرار التحكم">
+    <button id="rightBtn" type="button" aria-label="يمين">▶ يمين</button>
+    <button id="pauseBtn" type="button">⏸ إيقاف مؤقت</button>
+    <button id="restartBtn" type="button">↻ من الأول</button>
+    <button id="leftBtn" type="button" aria-label="شمال">شمال ◀</button>
+  </nav>
+
+  <section class="help">
+    <h2>إزاي تلعب؟</h2>
+    <ul>
+      <li><kbd>◀</kbd> <kbd>▶</kbd> أو <kbd>A</kbd> / <kbd>D</kbd>: تغيير الحارة</li>
+      <li>على الموبايل: اسحب يمين أو شمال، أو استخدم الأزرار تحت.</li>
+      <li><kbd>مسافة</kbd> أو <kbd>P</kbd>: إيقاف مؤقت واستئناف — <kbd>R</kbd>: إعادة — <kbd>Enter</kbd>: بدء</li>
+      <li>العملة بـ 25 نقطة، والمسافة بتتحسب في النقاط كمان. الخبطة في حاجز بتنهي الجولة.</li>
+    </ul>
+  </section>
+  <footer>لعبة أصلية خفيفة مرسومة بالكامل بالكود — من غير صور أو علامات جاهزة.</footer>
+</main>
+<script src="game-logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
